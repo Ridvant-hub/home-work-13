@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Фігури</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+        }
+
+        .shapes-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Стилізація фігур */
+        .square {
+            fill: #ff6b6b;
+            stroke: #d63031;
+            stroke-width: 5px;
+            animation: rotateSquare 4s linear infinite;
+            transform-origin: center;
+        }
+
+        .rectangle {
+            fill: #4ecdc4;
+            stroke: #00b894;
+            stroke-width: 5px;
+            animation: scaleRectangle 2s ease-in-out infinite alternate;
+        }
+
+        .circle {
+            fill: #fdcb6e;
+            stroke: #e17055;
+            stroke-width: 5px;
+            animation: colorChangeCircle 3s infinite alternate;
+        }
+
+        .ellipse {
+            fill: #a29bfe;
+            stroke: #6c5ce7;
+            stroke-width: 5px;
+            animation: pulseEllipse 1.5s ease-in-out infinite;
+        }
+
+        /* Анімація обертання для квадрата */
+        @keyframes rotateSquare {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Анімація масштабування для прямокутника */
+        @keyframes scaleRectangle {
+            0% {
+                transform: scale(1);
+                fill: #4ecdc4;
+            }
+            100% {
+                transform: scale(1.2);
+                fill: #00cec9;
+            }
+        }
+
+        /* Анімація зміни кольору для кола */
+        @keyframes colorChangeCircle {
+            0% {
+                fill: #fdcb6e;
+                stroke: #e17055;
+            }
+            50% {
+                fill: #55a3ff;
+                stroke: #0984e3;
+            }
+            100% {
+                fill: #fd79a8;
+                stroke: #e84393;
+            }
+        }
+
+        /* Анімація пульсації для еліпса */
+        @keyframes pulseEllipse {
+            0%, 100% {
+                opacity: 1;
+                stroke-width: 5px;
+                fill: #a29bfe;
+            }
+            50% {
+                opacity: 0.6;
+                stroke-width: 10px;
+                fill: #74b9ff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shapes-container">
+        <!-- Квадрат -->
+        <svg width="150" height="150">
+            <rect x="25" y="25" width="100" height="100" class="square"/>
+        </svg>
+
+        <!-- Прямокутник -->
+        <svg width="150" height="150">
+            <rect x="15" y="40" width="120" height="70" class="rectangle"/>
+        </svg>
+
+        <!-- Коло з анімацією -->
+        <svg width="150" height="150">
+            <circle cx="75" cy="75" r="50" class="circle"/>
+        </svg>
+
+        <!-- Еліпс -->
+        <svg width="150" height="150">
+            <ellipse cx="75" cy="75" rx="60" ry="40" class="ellipse"/>
+        </svg>
+    </div>
+</body>
+</html>
